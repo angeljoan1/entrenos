@@ -182,3 +182,48 @@
 .afegir:hover {
   color: var(--text);
 }
+
+@media (max-width: 640px) {
+  .barra {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .desat {
+    display: none;
+  }
+
+  .fitxa {
+    padding: 14px;
+  }
+
+  .titol {
+    font-size: 21px;
+  }
+
+  /* Equip a dalt, a tota l'amplada; data i durada a sota, una al costat de l'altra. */
+  .fila {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .fila > .ample:not(:only-child) {
+    flex-basis: 100%;
+  }
+
+  .fila:first-of-type > .ample {
+    order: -1;
+  }
+
+  .fila > .camp:not(.ample) {
+    flex: 1;
+  }
+
+  .fila > .camp:not(.ample) input[type="date"] {
+    width: 100%;
+  }
+
+  .capExercicis {
+    margin-top: 22px;
+  }
+}

@@ -6,6 +6,12 @@ function sessio(parcial: Partial<Sessio>): Sessio {
   return { ...novaSessio(new Date("2026-01-01T12:00:00Z")), ...parcial };
 }
 
+describe("exercici nou", () => {
+  it("el dibuix comença petit i amb mitja pista", () => {
+    expect(nouBloc()).toMatchObject({ pista: "mitja", midaDiagrama: "petit" });
+  });
+});
+
 describe("crear", () => {
   it("formata la data d'avui en hora local", () => {
     expect(avui(new Date(2026, 11, 9, 23, 30))).toBe("2026-12-09");

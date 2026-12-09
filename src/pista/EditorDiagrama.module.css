@@ -148,3 +148,87 @@
   background: var(--superficie);
   border-top: 1px solid var(--vora);
 }
+
+/* ---- Mòbil: pantalla completa, pista a dalt i eines en una tira a sota. ---- */
+
+@media (max-width: 640px) {
+  .dialeg {
+    width: 100vw;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+
+  .capcalera {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .titol {
+    flex-basis: 100%;
+    font-size: 15px;
+  }
+
+  .accions {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .accions :global(.boto) {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .accions :global(.boto-principal) {
+    margin-left: auto;
+  }
+
+  .cos {
+    flex-direction: column;
+  }
+
+  .llenç {
+    padding: 6px;
+  }
+
+  /* Totes les eines a la vista, en files; no cal lliscar per trobar-les. */
+  .paleta {
+    width: auto;
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    border-left: none;
+    border-top: 1px solid var(--vora);
+    padding: 6px;
+    gap: 2px;
+  }
+
+  .grup {
+    display: contents;
+  }
+
+  .titolGrup {
+    display: none;
+  }
+
+  .eina {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    height: 50px;
+    width: calc((100% - 8px) / 5);
+    min-width: 0;
+    padding: 4px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ajuda {
+    font-size: 12px;
+    padding: 6px 10px 8px;
+  }
+}

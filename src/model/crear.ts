@@ -42,7 +42,7 @@ export function nouBloc(): Bloc {
     minuts: null,
     explicacio: "",
     pista: "mitja",
-    midaDiagrama: "mitja",
+    midaDiagrama: "petit",
     liniesEnBlanc: 0,
     diagrama: [],
   };

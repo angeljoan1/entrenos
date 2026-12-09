@@ -76,3 +76,30 @@
   gap: 2px;
   padding-right: 10px;
 }
+
+@media (max-width: 640px) {
+  .fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enllac {
+    grid-template-columns: 1fr;
+    padding: 12px 14px 4px;
+  }
+
+  .data {
+    grid-row: auto;
+    font-size: 13px;
+  }
+
+  .accions {
+    padding: 0 6px 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .titol {
+    font-size: 20px;
+  }
+}

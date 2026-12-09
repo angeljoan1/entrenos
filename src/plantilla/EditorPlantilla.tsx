@@ -14,7 +14,10 @@ import { PecaSvg } from "./PecaSvg";
 import estils from "./EditorPlantilla.module.css";
 
 const TIPUS: TipusPeca[] = ["capcalera", "mitjaPista", "pistaSencera", "linies", "quadricula"];
-const MANSA = 4;
+/** Quadradet per canviar la mida, en mm del full: més gran amb el dit que amb el ratolí. */
+function midaMansa(): number {
+  return window.matchMedia("(pointer: coarse)").matches ? 9 : 4;
+}
 
 interface Arrossegament {
   mode: "moure" | "mida";
@@ -38,6 +41,7 @@ export function EditorPlantilla() {
   const [confirmar, setConfirmar] = useState<"buidar" | "llibreta" | null>(null);
   const confirmarBuidar = confirmar !== null;
 
+  const [MANSA] = useState(midaMansa);
   const desades = plantilla?.peces ?? [];
   const peces = provisional ?? desades;
   const sel = peces.find((p) => p.id === seleccionada) ?? null;

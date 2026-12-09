@@ -237,3 +237,25 @@ a.text-suau:hover {
     margin: 0;
   }
 }
+
+/* ---- Mòbil ---- */
+
+@media (max-width: 640px) {
+  .barra-dins {
+    padding: 0 14px;
+    gap: 14px;
+  }
+
+  .navegacio {
+    font-size: 13px;
+    gap: 0;
+  }
+
+  .navegacio a {
+    padding: 6px 7px;
+  }
+
+  .contingut {
+    padding: 18px 14px 48px;
+  }
+}
