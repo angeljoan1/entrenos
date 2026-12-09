@@ -5,6 +5,8 @@ import type { Bloc, MidaDiagrama, TipusPista } from "@/model/types";
 import { canviarPista, llegirMinuts } from "@/model/sessio";
 import { Segmentat } from "@/ui/Segmentat";
 import { DialegConfirmacio } from "@/ui/Dialeg";
+import { Diagrama } from "@/pista/Diagrama";
+import { EditorDiagrama } from "@/pista/EditorDiagrama";
 import { t } from "@/textos/ca";
 import estils from "./EditorBloc.module.css";
 
@@ -29,6 +31,7 @@ const MIDES: MidaDiagrama[] = ["petit", "mitja", "gran"];
 export function EditorBloc(p: Props) {
   const { bloc } = p;
   const [pistaPendent, setPistaPendent] = useState<TipusPista | null>(null);
+  const [editant, setEditant] = useState(false);
 
   function triarPista(pista: TipusPista) {
     if (pista === bloc.pista) return;
@@ -135,12 +138,17 @@ export function EditorBloc(p: Props) {
       </div>
 
       <div className={classeCos}>
-        {ambPista && (
-          <div
+        {bloc.pista !== "cap" && (
+          <button
+            type="button"
             className={`${estils.dibuix} ${estils[`mida_${bloc.midaDiagrama}`]} ${estils[`pista_${bloc.pista}`]}`}
+            onClick={() => setEditant(true)}
+            aria-label={t.bloc.editarDibuix}
+            title={t.bloc.editarDibuix}
           >
-            <span>{t.bloc.dibuixPendent}</span>
-          </div>
+            <Diagrama pista={bloc.pista} elements={bloc.diagrama} className={estils.svgDibuix} />
+            <span className={estils.pista}>{bloc.diagrama.length === 0 ? t.bloc.dibuixar : t.bloc.editarDibuix}</span>
+          </button>
         )}
         <div className={estils.text}>
           <textarea
@@ -159,6 +167,16 @@ export function EditorBloc(p: Props) {
           )}
         </div>
       </div>
+
+      {editant && bloc.pista !== "cap" && (
+        <EditorDiagrama
+          pista={bloc.pista}
+          elements={bloc.diagrama}
+          titol={bloc.nom}
+          onDesar={(diagrama) => p.onCanvi({ ...bloc, diagrama })}
+          onTancar={() => setEditant(false)}
+        />
+      )}
 
       {pistaPendent && (
         <DialegConfirmacio
