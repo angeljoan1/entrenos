@@ -114,7 +114,7 @@ export function plantillaPerDefecte(nom: string): Plantilla {
     peces.push(crearPeca("mitjaPista", 0, y, 35), crearPeca("linies", 40, y, 150, 35));
   }
   peces.push(crearPeca("pistaSencera", 0, 210, 115), crearPeca("linies", 120, 210, 70, 65));
-  return { id: nouId(), nom, peces };
+  return { id: nouId(), nom, peces, modificada: new Date().toISOString() };
 }
 
 export function duplicarPlantilla(p: Plantilla, sufix: string): Plantilla {
@@ -122,5 +122,11 @@ export function duplicarPlantilla(p: Plantilla, sufix: string): Plantilla {
     id: nouId(),
     nom: `${p.nom} ${sufix}`.trim(),
     peces: p.peces.map((q) => ({ ...q, id: nouId() })),
+    modificada: new Date().toISOString(),
   };
+}
+
+/** Canvia una plantilla i n'apunta l'hora. */
+export function actualitzarPlantilla(p: Plantilla, canvi: Partial<Plantilla>, ara: Date = new Date()): Plantilla {
+  return { ...p, ...canvi, modificada: ara.toISOString() };
 }

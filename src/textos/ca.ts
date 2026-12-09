@@ -8,6 +8,7 @@ export const t = {
     etiqueta: "Seccions",
     entrenaments: "Entrenaments",
     plantilles: "Plantilles en blanc",
+    plantillesCurt: "Plantilles",
   },
 
   noTrobat: {
@@ -190,6 +191,55 @@ export const t = {
     titol: "Canviar la pista?",
     text: "Si canvies el tipus de pista, s'esborrarà el dibuix d'aquest exercici.",
     confirmar: "Sí, canviar",
+  },
+
+  sync: {
+    nav: "Sincronitzar",
+    estat: {
+      "al-dia": "Sincronitzat",
+      sincronitzant: "Sincronitzant…",
+      pendent: "Canvis per pujar",
+      "sense-connexio": "Sense connexió",
+      error: "Error en sincronitzar",
+    },
+    titol: "Sincronitzar dispositius",
+    intro:
+      "Tindràs els mateixos entrenaments i plantilles a l'ordinador i al mòbil. No cal cap compte: els dispositius es connecten amb un enllaç secret.",
+    activarTitol: "És el primer dispositiu",
+    activarText: "Activa-la aquí i després obre l'enllaç que et donarem als altres dispositius.",
+    activar: "Activar la sincronització",
+    connectarTitol: "Ja la tens activada en un altre dispositiu",
+    connectarText: "Enganxa aquí l'enllaç o el codi, o escaneja el codi QR amb la càmera del mòbil.",
+    connectarCamp: "Enllaç o codi",
+    connectar: "Connectar aquest dispositiu",
+    connectarJunts: "Els entrenaments que ja tenguis en aquest dispositiu s'ajuntaran amb els de l'altre.",
+    enllacRebut: "Has obert un enllaç de sincronització.",
+    enllacAltre: "Aquest dispositiu ja està connectat amb un altre enllaç. Si connectes aquest, deixarà de sincronitzar amb l'anterior.",
+    codiInvalid: "Això no sembla un enllaç de sincronització. Copia'l sencer.",
+    noTrobat: "No hi ha cap entrenament guardat amb aquest enllaç. Revisa que sigui el correcte.",
+    senseConnexio: "No hi ha connexió a internet. Torna-ho a provar.",
+    actiu: "La sincronització està activada en aquest dispositiu.",
+    darrera: (quan: string) => `Última sincronització: ${quan}`,
+    mai: "Encara no s'ha sincronitzat.",
+    ara: "Sincronitzar ara",
+    enllac: "Enllaç per als altres dispositius",
+    enllacAjuda: "Obre'l al mòbil o a l'altre ordinador, o escaneja el codi QR. Guarda'l a un lloc segur: si canvies de mòbil, el necessitaràs.",
+    secret: "Qui tengui aquest enllaç podrà veure i canviar els teus entrenaments. No el comparteixis amb ningú més.",
+    copiar: "Copiar l'enllaç",
+    copiat: "Copiat",
+    compartir: "Enviar…",
+    desconnectar: "Desconnectar aquest dispositiu",
+    desconnectarTitol: "Desconnectar aquest dispositiu?",
+    desconnectarText:
+      "Els entrenaments d'aquest dispositiu es queden aquí, però els canvis ja no arribaran als altres. Per tornar-lo a connectar necessitaràs l'enllaç.",
+    desconnectarConfirmar: "Sí, desconnectar",
+    avisos: {
+      ajuntat:
+        "Havies canviat coses en dos dispositius alhora. S'han ajuntat: de cada entrenament s'ha guardat la versió més recent.",
+      "versio-futura": "L'altre dispositiu té una versió més nova d'Entrenos. Recarrega la pàgina per actualitzar-la.",
+      "nomes-lectura": "Aquest navegador no deixa guardar dades, així que no es pot sincronitzar.",
+    },
+    tancar: "Entesos",
   },
 
   avisos: {

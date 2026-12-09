@@ -101,4 +101,6 @@ export interface Plantilla {
   id: string;
   nom: string;
   peces: Peca[];
+  /** ISO 8601. Opcional perquè les primeres plantilles no en tenien; serveix per ajuntar dispositius. */
+  modificada?: string;
 }

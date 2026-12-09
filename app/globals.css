@@ -101,6 +101,14 @@ a.text-suau:hover {
   color: var(--text-suau);
 }
 
+.navegacio a {
+  white-space: nowrap;
+}
+
+.nav-curt {
+  display: none;
+}
+
 .navegacio a:hover {
   background: #efefeb;
   color: var(--text);
@@ -197,6 +205,31 @@ a.text-suau:hover {
   color: var(--text-suau);
 }
 
+/* Avís de la sincronització: surt a sobre de qualsevol pàgina fins que es tanca. */
+.avis-flotant {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 28px));
+  margin: 0;
+  z-index: 50;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+
+.avis-flotant p {
+  flex: 1;
+}
+
+@media print {
+  .avis-flotant {
+    display: none;
+  }
+}
+
 /* ---- Impressió ---- */
 
 @page {
@@ -252,7 +285,16 @@ a.text-suau:hover {
   }
 
   .navegacio a {
-    padding: 6px 7px;
+    padding: 6px 6px;
+  }
+
+  .nav-llarg,
+  .marca-text {
+    display: none;
+  }
+
+  .nav-curt {
+    display: inline;
   }
 
   .contingut {

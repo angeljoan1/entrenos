@@ -1,0 +1,107 @@
+.pagina {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titol {
+  font-size: 24px;
+}
+
+.intro {
+  color: var(--text-suau);
+}
+
+.targeta {
+  background: var(--superficie);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.targeta h2 {
+  font-size: 16px;
+}
+
+.targeta :global(.avis) {
+  margin: 0;
+}
+
+.camp {
+  height: 38px;
+  width: 100%;
+  border: 1px solid var(--vora-forta);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 15px;
+  background: #fff;
+}
+
+.formulari {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.etiqueta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-suau);
+}
+
+.enllac {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.qr {
+  width: 150px;
+  flex: none;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.enllacText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.botons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .titol {
+    font-size: 20px;
+  }
+
+  .targeta {
+    padding: 14px;
+  }
+
+  .enllac {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qr {
+    align-self: center;
+  }
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fitxers temporals de wrangler dev.
+    ".wrangler/**",
   ]),
 ]);
 

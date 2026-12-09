@@ -131,11 +131,13 @@ const PECES: TipusPeca[] = ["mitjaPista", "pistaSencera", "linies", "quadricula"
 
 function plantilla(x: unknown): Plantilla | null {
   if (!esObjecte(x)) return null;
-  return {
+  const p: Plantilla = {
     id: text(x.id) || nouId(),
     nom: text(x.nom),
-    peces: llista(x.peces).map(peca).filter((p): p is Peca => p !== null),
+    peces: llista(x.peces).map(peca).filter((q): q is Peca => q !== null),
   };
+  if (text(x.modificada)) p.modificada = text(x.modificada);
+  return p;
 }
 
 function peca(x: unknown): Peca | null {

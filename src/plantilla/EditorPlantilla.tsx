@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Peca, TipusPeca } from "@/model/types";
 import { nouId } from "@/model/crear";
-import { FULL, PAS, esPista, girar, moure, novaPeca, plantillaPerDefecte, redimensionar } from "@/model/plantilla";
+import { FULL, PAS, actualitzarPlantilla, esPista, girar, moure, novaPeca, plantillaPerDefecte, redimensionar } from "@/model/plantilla";
 import { actualitzar, useDades } from "@/storage/useDades";
 import { DialegConfirmacio } from "@/ui/Dialeg";
 import { t } from "@/textos/ca";
@@ -59,7 +59,7 @@ export function EditorPlantilla() {
   function desar(nous: Peca[]) {
     actualitzar((d) => ({
       ...d,
-      plantilles: d.plantilles.map((p) => (p.id === id ? { ...p, peces: nous } : p)),
+      plantilles: d.plantilles.map((p) => (p.id === id ? actualitzarPlantilla(p, { peces: nous }) : p)),
     }));
   }
 
@@ -261,7 +261,7 @@ export function EditorPlantilla() {
               onChange={(e) =>
                 actualitzar((d) => ({
                   ...d,
-                  plantilles: d.plantilles.map((p) => (p.id === id ? { ...p, nom: e.target.value } : p)),
+                  plantilles: d.plantilles.map((p) => (p.id === id ? actualitzarPlantilla(p, { nom: e.target.value }) : p)),
                 }))
               }
             />

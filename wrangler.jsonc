@@ -1,11 +1,16 @@
-// Cloudflare Workers: només serveix els fitxers estàtics de `out` (next build amb output: "export").
+// Cloudflare Workers: serveix els fitxers estàtics de `out` (next build amb output: "export").
+// Només /api/* passa pel Worker (worker/index.ts), que guarda la sincronització a Workers KV.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "entrenos",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-07",
   "routes": [{ "pattern": "entrenos.angeljoan.com", "custom_domain": true }],
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "SYNC" }]
 }
