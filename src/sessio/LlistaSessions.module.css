@@ -1,0 +1,78 @@
+.capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.titol {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.buida {
+  background: var(--superficie);
+  border: 1px dashed var(--vora-forta);
+  border-radius: var(--radi);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.llista {
+  list-style: none;
+  background: var(--superficie);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  overflow: hidden;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--vora);
+}
+
+.fila:first-child {
+  border-top: none;
+}
+
+.fila:hover {
+  background: #fafaf8;
+}
+
+.enllac {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  padding: 14px 18px;
+}
+
+.data {
+  grid-row: span 2;
+  align-self: center;
+  color: var(--text-suau);
+  font-variant-numeric: tabular-nums;
+}
+
+.nom {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detalls {
+  color: var(--text-suau);
+  font-size: 13px;
+}
+
+.accions {
+  display: flex;
+  gap: 2px;
+  padding-right: 10px;
+}

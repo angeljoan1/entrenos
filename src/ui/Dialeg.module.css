@@ -1,0 +1,29 @@
+.dialeg {
+  margin: auto;
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--vora);
+  border-radius: 12px;
+  padding: 22px 24px 18px;
+  background: var(--superficie);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+}
+
+.dialeg::backdrop {
+  background: rgb(20 20 18 / 0.35);
+}
+
+.titol {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.text {
+  color: var(--text-suau);
+  margin-bottom: 20px;
+}
+
+.botons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

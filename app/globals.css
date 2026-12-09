@@ -1,0 +1,143 @@
+:root {
+  --fons: #f5f5f3;
+  --superficie: #ffffff;
+  --text: #1d1d1b;
+  --text-suau: #6b6b66;
+  --vora: #dcdcd6;
+  --vora-forta: #b9b9b2;
+  --accent: #23436b;
+  --accent-fosc: #182f4c;
+  --perill: #a32a1f;
+  --avis-fons: #fbf3dc;
+  --avis-vora: #e6cf8a;
+  --radi: 8px;
+  --ombra: 0 1px 2px rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--fons);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.barra {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--vora);
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.contingut {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* ---- Botons ---- */
+
+.boto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radi);
+  border: 1px solid var(--vora-forta);
+  background: var(--superficie);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.boto:hover {
+  background: #efefeb;
+}
+
+.boto:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.boto-principal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.boto-principal:hover {
+  background: var(--accent-fosc);
+}
+
+.boto-perill {
+  background: var(--perill);
+  border-color: var(--perill);
+  color: #fff;
+  font-weight: 600;
+}
+
+.boto-perill:hover {
+  background: #861f16;
+}
+
+.boto-discret {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-suau);
+  height: 30px;
+  padding: 0 10px;
+}
+
+.boto-discret:hover {
+  background: #efefeb;
+  color: var(--text);
+}
+
+/* ---- Avisos ---- */
+
+.avis {
+  background: var(--avis-fons);
+  border: 1px solid var(--avis-vora);
+  border-radius: var(--radi);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.text-suau {
+  color: var(--text-suau);
+}
