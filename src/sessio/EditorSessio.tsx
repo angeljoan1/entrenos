@@ -97,7 +97,12 @@ export function EditorSessio() {
         <Link href="/" className="text-suau">
           {t.sessio.tornar}
         </Link>
-        <span className={estils.desat}>{t.sessio.desat}</span>
+        <span className={estils.dreta}>
+          <span className={estils.desat}>{t.sessio.desat}</span>
+          <Link href={`/imprimir?id=${s.id}`} className="boto boto-principal">
+            {t.impressio.imprimir}
+          </Link>
+        </span>
       </div>
 
       {avis && <p className="avis">{t.avisos[avis]}</p>}

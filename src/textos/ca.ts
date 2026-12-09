@@ -44,6 +44,19 @@ export const t = {
     capExercici: "Encara no hi ha cap exercici.",
   },
 
+  impressio: {
+    imprimir: "Imprimir entrenament",
+    imprimirAra: "Imprimir o desar PDF",
+    tornar: "← Tornar a l'entrenament",
+    consell: "Al diàleg d'impressió, tria «Desar com a PDF» si el vols guardar. Paper A4 vertical.",
+    data: "Data",
+    equip: "Equip",
+    durada: "Durada",
+    objectius: "Objectius",
+    material: "Material",
+    exercicis: (n: number) => `${n} min d'exercicis`,
+  },
+
   bloc: {
     nom: "Nom de l'exercici",
     minuts: "Minuts",

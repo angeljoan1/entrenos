@@ -141,3 +141,34 @@ select {
 .text-suau {
   color: var(--text-suau);
 }
+
+/* ---- Impressió ---- */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: system-ui, sans-serif;
+    font-size: 8pt;
+    color: #777;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .barra,
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .contingut {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+}
