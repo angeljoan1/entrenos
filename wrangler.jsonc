@@ -3,6 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "entrenos",
   "compatibility_date": "2026-12-07",
+  "routes": [{ "pattern": "entrenos.angeljoan.com", "custom_domain": true }],
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
