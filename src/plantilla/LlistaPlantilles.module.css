@@ -1,0 +1,74 @@
+.seccio {
+  margin-top: 44px;
+}
+
+.capcalera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.titol {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.buida {
+  background: var(--superficie);
+  border: 1px dashed var(--vora-forta);
+  border-radius: var(--radi);
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--text-suau);
+}
+
+.graella {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.targeta {
+  background: var(--superficie);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.enllac {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 6px;
+}
+
+.enllac:hover .miniatura {
+  outline: 2px solid var(--accent);
+}
+
+.miniatura {
+  display: block;
+  width: 100%;
+  aspect-ratio: 202 / 289;
+  border: 1px solid var(--vora);
+}
+
+.nom {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accions {
+  display: flex;
+  gap: 2px;
+  padding: 0 6px 8px;
+}

@@ -44,6 +44,52 @@ export const t = {
     capExercici: "Encara no hi ha cap exercici.",
   },
 
+  plantilles: {
+    titol: "Plantilles en blanc",
+    descripcio: "Fulls per imprimir i omplir a mà, com el de la llibreta.",
+    nova: "Nova plantilla",
+    buida: "Encara no tens cap plantilla. Crea'n una: començarà com el full de la llibreta i la podràs canviar.",
+    nomPerDefecte: "Full de llibreta",
+    senseNom: "Sense nom",
+    copia: "(còpia)",
+    peces: (n: number) => (n === 1 ? "1 peça" : `${n} peces`),
+    duplicar: "Duplicar",
+    esborrar: "Esborrar",
+    esborrarTitol: "Esborrar la plantilla?",
+    esborrarText: (nom: string) => `«${nom}» s'esborrarà per sempre i no es podrà recuperar.`,
+  },
+
+  editorPlantilla: {
+    noTrobada: "Aquesta plantilla no existeix o s'ha esborrat.",
+    nom: "Nom de la plantilla",
+    imprimir: "Imprimir plantilla",
+    afegir: "Afegir al full",
+    peces: {
+      mitjaPista: "Mitja pista",
+      pistaSencera: "Pista sencera",
+      linies: "Línies per escriure",
+      quadricula: "Quadrícula",
+      capcalera: "Capçalera",
+    },
+    desfer: "Desfer",
+    duplicar: "Duplicar peça",
+    esborrar: "Esborrar peça",
+    buidar: "Buidar el full",
+    buidarTitol: "Buidar el full?",
+    buidarText: "Es trauran totes les peces. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
+    buidarConfirmar: "Sí, buidar",
+    ajuda:
+      "Arrossega una peça per moure-la i el quadradet de la cantonada per canviar-ne la mida. Tot s'ajusta a una quadrícula de 5 mm. Supr esborra, Ctrl+Z desfà.",
+    capcalera: {
+      entrenament: "Entrenament",
+      data: "Data",
+      equip: "Equip",
+      durada: "Durada",
+      objectius: "Objectius",
+      material: "Material",
+    },
+  },
+
   impressio: {
     imprimir: "Imprimir entrenament",
     imprimirAra: "Imprimir o desar PDF",

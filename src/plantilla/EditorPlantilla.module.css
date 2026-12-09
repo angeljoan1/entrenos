@@ -1,0 +1,144 @@
+.pagina {
+  page: plantilla;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dreta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.cos {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.zonaFull {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  background: #e9e9e5;
+  border-radius: var(--radi);
+  padding: 16px;
+}
+
+.full {
+  display: block;
+  height: calc(100vh - 160px);
+  min-height: 520px;
+  aspect-ratio: 190 / 277;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+  touch-action: none;
+  user-select: none;
+}
+
+.zonaPeca {
+  fill: transparent;
+  cursor: move;
+}
+
+.zonaPeca:hover {
+  fill: rgb(35 67 107 / 0.06);
+}
+
+.marcSeleccio {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 1.2;
+  pointer-events: none;
+}
+
+.mansa {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 0.5;
+  cursor: nwse-resize;
+}
+
+.panell {
+  width: 220px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 16px;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-suau);
+}
+
+.camp input {
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  padding: 7px 9px;
+  border: 1px solid var(--vora-forta);
+  border-radius: 6px;
+  background: var(--superficie);
+}
+
+.grup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grup h2 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-suau);
+}
+
+.grup :global(.boto) {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.mida {
+  font-size: 13px;
+  color: var(--text-suau);
+  font-variant-numeric: tabular-nums;
+}
+
+.ajuda {
+  font-size: 13px;
+  color: var(--text-suau);
+  line-height: 1.45;
+}
+
+@media print {
+  .cos {
+    display: block;
+  }
+
+  .zonaFull {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .full {
+    width: 189.5mm;
+    height: 276.5mm;
+    min-height: 0;
+    box-shadow: none;
+  }
+}

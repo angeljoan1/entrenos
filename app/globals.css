@@ -156,6 +156,16 @@ select {
   }
 }
 
+/* Plantilles en blanc: un sol full, sense número de pàgina. */
+@page plantilla {
+  size: A4 portrait;
+  margin: 10mm;
+
+  @bottom-right {
+    content: none;
+  }
+}
+
 @media print {
   body {
     background: #fff;
