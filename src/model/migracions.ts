@@ -143,7 +143,7 @@ function peca(x: unknown): Peca | null {
   const [px, py, ample, alt] = [x.x, x.y, x.ample, x.alt].map(numeroONull);
   if (px === null || py === null || ample === null || alt === null) return null;
   const p: Peca = { id: text(x.id) || nouId(), tipus: x.tipus as TipusPeca, x: px, y: py, ample, alt };
-  if (x.orientacio === "horitzontal" || x.orientacio === "vertical") p.orientacio = x.orientacio;
+  if (x.gir === 90 || x.gir === 180 || x.gir === 270) p.gir = x.gir;
   return p;
 }
 

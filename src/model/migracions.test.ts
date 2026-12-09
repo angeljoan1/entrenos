@@ -55,7 +55,7 @@ describe("migrar", () => {
     const plantilla = {
       id: "p1",
       nom: "Quadern",
-      peces: [{ id: "q1", tipus: "pistaSencera", x: 10, y: 20, ample: 100, alt: 50, orientacio: "horitzontal" }],
+      peces: [{ id: "q1", tipus: "pistaSencera", x: 10, y: 20, ample: 100, alt: 50, gir: 90 }],
     };
     const r = migrar({ version: 1, sessions: [sessio], plantilles: [plantilla] });
     expect(r).toEqual({ ok: true, dades: { version: VERSIO_ACTUAL, sessions: [sessio], plantilles: [plantilla] } });

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Peca, TipusPeca } from "@/model/types";
 import { nouId } from "@/model/crear";
-import { FULL, PAS, moure, novaPeca, redimensionar } from "@/model/plantilla";
+import { FULL, PAS, esPista, girar, moure, novaPeca, redimensionar } from "@/model/plantilla";
 import { actualitzar, useDades } from "@/storage/useDades";
 import { DialegConfirmacio } from "@/ui/Dialeg";
 import { t } from "@/textos/ca";
@@ -82,6 +82,11 @@ export function EditorPlantilla() {
     setSeleccionada(c.id);
   }
 
+  function girarSeleccionada() {
+    if (!sel || !esPista(sel)) return;
+    canviar(desades.map((p) => (p.id === sel.id ? girar(sel) : p)));
+  }
+
   function esborrar() {
     if (!sel) return;
     canviar(desades.filter((p) => p.id !== sel.id));
@@ -138,6 +143,8 @@ export function EditorPlantilla() {
       if (!sel) return;
       e.preventDefault();
       esborrar();
+    } else if (e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey) {
+      girarSeleccionada();
     } else if (e.key === "Escape") {
       setSeleccionada(null);
     } else if (sel && e.key.startsWith("Arrow")) {
@@ -266,6 +273,11 @@ export function EditorPlantilla() {
 
           <div className={estils.grup}>
             <h2>{sel ? t.editorPlantilla.peces[sel.tipus] : " "}</h2>
+            {sel && esPista(sel) && (
+              <button className="boto" onClick={girarSeleccionada} disabled={nomesLectura} title="R">
+                ↻ {t.editorPlantilla.girar}
+              </button>
+            )}
             <button className="boto" onClick={duplicar} disabled={!sel || nomesLectura}>
               {t.editorPlantilla.duplicar}
             </button>

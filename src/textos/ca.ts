@@ -72,6 +72,7 @@ export const t = {
       capcalera: "Capçalera",
     },
     desfer: "Desfer",
+    girar: "Girar 90°",
     duplicar: "Duplicar peça",
     esborrar: "Esborrar peça",
     buidar: "Buidar el full",
@@ -79,7 +80,7 @@ export const t = {
     buidarText: "Es trauran totes les peces. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
     buidarConfirmar: "Sí, buidar",
     ajuda:
-      "Arrossega una peça per moure-la i el quadradet de la cantonada per canviar-ne la mida. Tot s'ajusta a una quadrícula de 5 mm. Supr esborra, Ctrl+Z desfà.",
+      "Arrossega una peça per moure-la i el quadradet de la cantonada per canviar-ne la mida. Tot s'ajusta a una quadrícula de 5 mm. Les pistes es poden girar (tecla R). Supr esborra, Ctrl+Z desfà.",
     capcalera: {
       entrenament: "Entrenament",
       data: "Data",

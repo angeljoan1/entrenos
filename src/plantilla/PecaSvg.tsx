@@ -24,11 +24,20 @@ function Contingut({ p }: { p: Peca }) {
     case "mitjaPista":
     case "pistaSencera": {
       const pista = p.tipus === "mitjaPista" ? "mitja" : "sencera";
-      const { ample, viewBox } = mides(pista);
-      const metresPerMm = (ample + 2 * MARGE) / p.ample;
+      const { ample, alt } = mides(pista);
+      // Caixa de la pista amb el marge, en metres; si està girada de costat, ample i alt s'intercanvien.
+      const cw = ample + 2 * MARGE;
+      const ch = alt + 2 * MARGE;
+      const gir = p.gir ?? 0;
+      const deCostat = gir === 90 || gir === 270;
+      const [vw, vh] = deCostat ? [ch, cw] : [cw, ch];
+      const origen = { 0: "0 0", 90: `${ch} 0`, 180: `${cw} ${ch}`, 270: `0 ${cw}` }[gir];
+      const metresPerMm = vw / p.ample;
       return (
-        <svg x={p.x} y={p.y} width={p.ample} height={p.alt} viewBox={viewBox} preserveAspectRatio="xMidYMid meet">
-          <Pista pista={pista} gruix={GRUIX_MM * metresPerMm} />
+        <svg x={p.x} y={p.y} width={p.ample} height={p.alt} viewBox={`0 0 ${vw} ${vh}`} preserveAspectRatio="xMidYMid meet">
+          <g transform={`translate(${origen}) rotate(${gir}) translate(${MARGE} ${MARGE})`}>
+            <Pista pista={pista} gruix={GRUIX_MM * metresPerMm} />
+          </g>
         </svg>
       );
     }

@@ -1,4 +1,4 @@
-import type { Peca, Plantilla, TipusPeca } from "./types";
+import type { Gir, Peca, Plantilla, TipusPeca } from "./types";
 import { nouId } from "./crear";
 
 /** Zona imprimible d'un A4 vertical amb 10 mm de marge, en mil·límetres. */
@@ -15,10 +15,38 @@ const MIN_ALT: Record<TipusPeca, number> = {
 };
 
 /** Les pistes mantenen la proporció (alt / ample), comptant el metre de marge del dibuix. */
-export function proporcio(tipus: TipusPeca): number | null {
-  if (tipus === "mitjaPista") return 16 / 17;
-  if (tipus === "pistaSencera") return 17 / 30;
-  return null;
+export function proporcio(tipus: TipusPeca, gir: Gir = 0): number | null {
+  const r = tipus === "mitjaPista" ? 16 / 17 : tipus === "pistaSencera" ? 17 / 30 : null;
+  if (r === null) return null;
+  return gir === 90 || gir === 270 ? 1 / r : r;
+}
+
+export function esPista(p: Peca): boolean {
+  return p.tipus === "mitjaPista" || p.tipus === "pistaSencera";
+}
+
+/**
+ * Gira una pista 90° en sentit horari. La pista sencera només alterna horitzontal / vertical;
+ * la mitja passa per les quatre posicions de la cistella. Es manté la cantonada de dalt a
+ * l'esquerra i, si no hi cap, es fa més petita o es desplaça cap a dins del full.
+ */
+export function girar(p: Peca): Peca {
+  if (!esPista(p)) return p;
+  const actual = p.gir ?? 0;
+  const gir = ((actual + 90) % (p.tipus === "pistaSencera" ? 180 : 360)) as Gir;
+  const r = proporcio(p.tipus, gir)!;
+  let ample = Math.min(Math.max(ajustar(p.alt), MIN_AMPLE), FULL.ample);
+  let alt = ample * r;
+  if (alt > FULL.alt) {
+    alt = FULL.alt;
+    ample = alt / r;
+  }
+  const x = Math.min(p.x, Math.floor((FULL.ample - ample) / PAS) * PAS);
+  const y = Math.min(p.y, Math.floor((FULL.alt - alt) / PAS) * PAS);
+  const nova: Peca = { ...p, x: Math.max(0, x), y: Math.max(0, y), ample: arrodonir(ample), alt: arrodonir(alt) };
+  if (gir === 0) delete nova.gir;
+  else nova.gir = gir;
+  return nova;
 }
 
 const MIDA_NOVA: Record<TipusPeca, [number, number]> = {
@@ -64,7 +92,7 @@ export function moure(p: Peca, dx: number, dy: number): Peca {
 
 /** Canvia la mida des de la cantonada inferior dreta. Les pistes conserven la proporció. */
 export function redimensionar(p: Peca, dx: number, dy: number): Peca {
-  const r = proporcio(p.tipus);
+  const r = proporcio(p.tipus, p.gir);
   let ample = limitar(ajustar(p.ample + dx), MIN_AMPLE, FULL.ample - p.x);
   if (r) {
     let alt = ample * r;

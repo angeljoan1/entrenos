@@ -91,8 +91,11 @@ export interface Peca {
   y: number;
   ample: number;
   alt: number;
-  orientacio?: "horitzontal" | "vertical";
+  /** Només pistes: graus en sentit horari respecte de la posició inicial (mitja pista amb la cistella a dalt, pista sencera horitzontal). */
+  gir?: Gir;
 }
+
+export type Gir = 0 | 90 | 180 | 270;
 
 export interface Plantilla {
   id: string;

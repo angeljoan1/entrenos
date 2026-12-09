@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FULL,
   duplicarPlantilla,
+  girar,
   moure,
   novaPeca,
   plantillaPerDefecte,
@@ -51,6 +52,33 @@ describe("plantilles", () => {
     const r = redimensionar(novaPeca("quadricula"), -500, -500);
     expect(r.ample).toBe(15);
     expect(r.alt).toBe(10);
+  });
+
+  it("girar la pista sencera la posa vertical i cap dins del full", () => {
+    const q = plantillaPerDefecte("A").peces.find((p) => p.tipus === "pistaSencera")!;
+    const g = girar(q);
+    expect(g.gir).toBe(90);
+    expect(g.alt).toBeGreaterThan(g.ample);
+    expect(g.alt / g.ample).toBeCloseTo(proporcio("pistaSencera", 90)!);
+    expect(g.y + g.alt).toBeLessThanOrEqual(FULL.alt);
+    expect(girar(g).gir).toBeUndefined();
+  });
+
+  it("la mitja pista passa per les quatre posicions", () => {
+    const q = novaPeca("mitjaPista");
+    const girs = [girar(q), girar(girar(q)), girar(girar(girar(q))), girar(girar(girar(girar(q))))];
+    expect(girs.map((g) => g.gir)).toEqual([90, 180, 270, undefined]);
+  });
+
+  it("redimensionar una pista girada conserva la proporció girada", () => {
+    const g = { ...girar(novaPeca("pistaSencera")), x: 0, y: 0 };
+    const r = redimensionar(g, 20, 0);
+    expect(r.alt / r.ample).toBeCloseTo(proporcio("pistaSencera", 90)!);
+  });
+
+  it("les peces que no són pistes no giren", () => {
+    const q = novaPeca("linies");
+    expect(girar(q)).toBe(q);
   });
 
   it("duplicar dona ids nous", () => {
