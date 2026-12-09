@@ -27,7 +27,52 @@ export const t = {
   sessio: {
     tornar: "← Els meus entrenaments",
     noTrobada: "Aquest entrenament no existeix o s'ha esborrat.",
-    enConstruccio: "L'editor de l'entrenament arriba a la propera fase.",
+    desat: "Desat automàticament",
+    titol: "Títol de l'entrenament",
+    data: "Data",
+    equip: "Equip o categoria",
+    equipExemple: "p. ex. Cadet masculí",
+    durada: "Durada prevista",
+    objectius: "Objectius",
+    material: "Material",
+    min: "min",
+    total: (suma: number, previst: number | null) =>
+      previst ? `${suma} de ${previst} min` : `${suma} min en total`,
+    passat: (n: number) => `Et passes de ${n} min`,
+    exercicis: "Exercicis",
+    afegir: "+ Afegir exercici",
+    capExercici: "Encara no hi ha cap exercici.",
+  },
+
+  bloc: {
+    nom: "Nom de l'exercici",
+    minuts: "Minuts",
+    explicacio: "Explicació",
+    explicacioAjuda: "Com es fa, normes, variants…",
+    pista: "Pista",
+    pistes: { cap: "Sense pista", mitja: "Mitja pista", sencera: "Pista sencera" },
+    mida: "Mida del dibuix",
+    mides: { petit: "Petit", mitja: "Mitjà", gran: "Gran" },
+    linies: "Línies per escriure a mà",
+    pujar: "Pujar",
+    baixar: "Baixar",
+    arrossegar: "Arrossega per canviar l'ordre",
+    duplicar: "Duplicar",
+    esborrar: "Esborrar",
+    dibuixPendent: "Aquí s'hi podrà dibuixar (propera fase)",
+  },
+
+  esborrarBloc: {
+    titol: "Esborrar l'exercici?",
+    text: (nom: string) => `«${nom}» s'esborrarà amb el seu dibuix.`,
+    senseNom: "Aquest exercici",
+    confirmar: "Sí, esborrar",
+  },
+
+  canviarPista: {
+    titol: "Canviar la pista?",
+    text: "Si canvies el tipus de pista, s'esborrarà el dibuix d'aquest exercici.",
+    confirmar: "Sí, canviar",
   },
 
   avisos: {

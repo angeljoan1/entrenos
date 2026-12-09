@@ -1,0 +1,178 @@
+.tornar {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.desat {
+  font-size: 12px;
+  color: var(--text-suau);
+}
+
+/* ---- Fitxa de la sessió ---- */
+
+.fitxa {
+  background: var(--superficie);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.titol {
+  font-size: 24px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: -4px -8px 0;
+  background: transparent;
+}
+
+.titol:hover {
+  border-color: var(--vora);
+}
+
+.titol:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.fila {
+  display: flex;
+  gap: 14px;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-suau);
+}
+
+.ample {
+  flex: 1;
+  min-width: 0;
+}
+
+.camp input,
+.camp textarea {
+  border: 1px solid var(--vora-forta);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 15px;
+  color: var(--text);
+  background: #fff;
+}
+
+.camp input {
+  height: 36px;
+}
+
+.camp textarea {
+  min-height: 64px;
+  field-sizing: content;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.camp input:focus,
+.camp textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.ambUnitat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ambUnitat input {
+  width: 76px;
+  text-align: right;
+}
+
+/* ---- Exercicis ---- */
+
+.capExercicis {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 28px 0 12px;
+}
+
+.capExercicis h2 {
+  font-size: 18px;
+}
+
+.total {
+  color: var(--text-suau);
+  font-variant-numeric: tabular-nums;
+}
+
+.passat {
+  color: var(--perill);
+}
+
+.buit {
+  color: var(--text-suau);
+  margin-bottom: 12px;
+}
+
+.blocs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.elementBloc {
+  position: relative;
+}
+
+.arrossegat {
+  opacity: 0.4;
+}
+
+.destiAbans::before,
+.destiDespres::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.destiAbans::before {
+  top: -8px;
+}
+
+.destiDespres::after {
+  bottom: -8px;
+}
+
+.afegir {
+  margin-top: 14px;
+  width: 100%;
+  justify-content: center;
+  height: 44px;
+  border-style: dashed;
+  color: var(--text-suau);
+}
+
+.afegir:hover {
+  color: var(--text);
+}
