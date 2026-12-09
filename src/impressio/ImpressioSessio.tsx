@@ -64,6 +64,8 @@ export function ImpressioSessio() {
         </button>
       </div>
 
+      {sessio.blocs.length === 0 && <p className="avis no-imprimir">{t.impressio.senseExercicis}</p>}
+
       <div className={estils.full}>
         <Capcalera s={sessio} />
         {sessio.blocs.map((b, i) => (

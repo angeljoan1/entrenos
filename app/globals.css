@@ -48,19 +48,62 @@ select {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a.text-suau:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .barra {
   background: var(--superficie);
   border-bottom: 1px solid var(--vora);
+}
+
+/* Mateixa amplada que el contingut, perquè la marca quedi alineada amb la pàgina. */
+.barra-dins {
+  max-width: 1040px;
+  margin: 0 auto;
   padding: 0 24px;
   height: 52px;
   display: flex;
   align-items: center;
+  gap: 28px;
 }
 
 .marca {
   font-weight: 700;
   font-size: 18px;
   letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.marca img {
+  width: 22px;
+  height: 22px;
+}
+
+.navegacio {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.navegacio a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text-suau);
+}
+
+.navegacio a:hover {
+  background: #efefeb;
+  color: var(--text);
 }
 
 .contingut {
@@ -88,9 +131,13 @@ select {
   background: #efefeb;
 }
 
-.boto:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.boto:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.boto:disabled:hover {
+  background: var(--superficie);
 }
 
 .boto-principal {
@@ -102,6 +149,10 @@ select {
 
 .boto-principal:hover {
   background: var(--accent-fosc);
+}
+
+.boto-principal:disabled:hover {
+  background: var(--accent);
 }
 
 .boto-perill {
@@ -121,6 +172,10 @@ select {
   color: var(--text-suau);
   height: 30px;
   padding: 0 10px;
+}
+
+.boto-discret:disabled:hover {
+  background: transparent;
 }
 
 .boto-discret:hover {

@@ -4,6 +4,18 @@ export const t = {
   app: "Entrenos",
   carregant: "Carregant…",
 
+  navegacio: {
+    etiqueta: "Seccions",
+    entrenaments: "Entrenaments",
+    plantilles: "Plantilles en blanc",
+  },
+
+  noTrobat: {
+    titol: "Aquesta pàgina no existeix",
+    text: "Pot ser que l'adreça estigui mal escrita.",
+    tornar: "Anar als meus entrenaments",
+  },
+
   llista: {
     titol: "Els meus entrenaments",
     nou: "Nou entrenament",
@@ -79,6 +91,11 @@ export const t = {
     buidarTitol: "Buidar el full?",
     buidarText: "Es trauran totes les peces. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
     buidarConfirmar: "Sí, buidar",
+    llibreta: "Tornar al full de llibreta",
+    llibretaTitol: "Tornar al full de llibreta?",
+    llibretaText:
+      "Les peces actuals se substituiran per les del full de llibreta. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
+    llibretaConfirmar: "Sí, tornar-hi",
     ajuda:
       "Arrossega una peça per moure-la i el quadradet de la cantonada per canviar-ne la mida. Tot s'ajusta a una quadrícula de 5 mm. Les pistes es poden girar (tecla R). Supr esborra, Ctrl+Z desfà.",
     capcalera: {
@@ -102,6 +119,8 @@ export const t = {
     objectius: "Objectius",
     material: "Material",
     exercicis: (n: number) => `${n} min d'exercicis`,
+    senseExercicis:
+      "Aquest entrenament encara no té exercicis: només s'imprimirà la capçalera. Torna a l'entrenament per afegir-ne.",
   },
 
   bloc: {

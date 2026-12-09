@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Peca, TipusPeca } from "@/model/types";
 import { nouId } from "@/model/crear";
-import { FULL, PAS, esPista, girar, moure, novaPeca, redimensionar } from "@/model/plantilla";
+import { FULL, PAS, esPista, girar, moure, novaPeca, plantillaPerDefecte, redimensionar } from "@/model/plantilla";
 import { actualitzar, useDades } from "@/storage/useDades";
 import { DialegConfirmacio } from "@/ui/Dialeg";
 import { t } from "@/textos/ca";
@@ -35,7 +35,8 @@ export function EditorPlantilla() {
   const [provisional, setProvisional] = useState<Peca[] | null>(null);
   const [seleccionada, setSeleccionada] = useState<string | null>(null);
   const [historial, setHistorial] = useState<Peca[][]>([]);
-  const [confirmarBuidar, setConfirmarBuidar] = useState(false);
+  const [confirmar, setConfirmar] = useState<"buidar" | "llibreta" | null>(null);
+  const confirmarBuidar = confirmar !== null;
 
   const desades = plantilla?.peces ?? [];
   const peces = provisional ?? desades;
@@ -295,9 +296,12 @@ export function EditorPlantilla() {
             <button className="boto" onClick={desfer} disabled={historial.length === 0 || nomesLectura}>
               ↶ {t.editorPlantilla.desfer}
             </button>
+            <button className="boto boto-discret" onClick={() => setConfirmar("llibreta")} disabled={nomesLectura}>
+              {t.editorPlantilla.llibreta}
+            </button>
             <button
               className="boto boto-discret"
-              onClick={() => setConfirmarBuidar(true)}
+              onClick={() => setConfirmar("buidar")}
               disabled={desades.length === 0 || nomesLectura}
             >
               {t.editorPlantilla.buidar}
@@ -308,19 +312,19 @@ export function EditorPlantilla() {
         </aside>
       </div>
 
-      {confirmarBuidar && (
+      {confirmar && (
         <DialegConfirmacio
-          titol={t.editorPlantilla.buidarTitol}
-          text={t.editorPlantilla.buidarText}
-          confirmar={t.editorPlantilla.buidarConfirmar}
+          titol={confirmar === "buidar" ? t.editorPlantilla.buidarTitol : t.editorPlantilla.llibretaTitol}
+          text={confirmar === "buidar" ? t.editorPlantilla.buidarText : t.editorPlantilla.llibretaText}
+          confirmar={confirmar === "buidar" ? t.editorPlantilla.buidarConfirmar : t.editorPlantilla.llibretaConfirmar}
           cancelar={t.esborrar.cancelar}
           perillos
           onConfirmar={() => {
-            canviar([]);
+            canviar(confirmar === "buidar" ? [] : plantillaPerDefecte("").peces);
             setSeleccionada(null);
-            setConfirmarBuidar(false);
+            setConfirmar(null);
           }}
-          onCancelar={() => setConfirmarBuidar(false)}
+          onCancelar={() => setConfirmar(null)}
         />
       )}
     </div>

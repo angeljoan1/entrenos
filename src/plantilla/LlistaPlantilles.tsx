@@ -35,7 +35,7 @@ export function LlistaPlantilles() {
   }
 
   return (
-    <section className={estils.seccio}>
+    <section className={estils.seccio} id="plantilles">
       <div className={estils.capcalera}>
         <div>
           <h2 className={estils.titol}>{t.plantilles.titol}</h2>

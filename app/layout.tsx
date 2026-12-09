@@ -13,9 +13,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ca">
       <body>
         <header className="barra">
-          <Link href="/" className="marca">
-            {t.app}
-          </Link>
+          <div className="barra-dins">
+            <Link href="/" className="marca">
+              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG petita i estàtica */}
+              <img src="/icon.svg" alt="" />
+              {t.app}
+            </Link>
+            <nav className="navegacio" aria-label={t.navegacio.etiqueta}>
+              <Link href="/">{t.navegacio.entrenaments}</Link>
+              <Link href="/#plantilles">{t.navegacio.plantilles}</Link>
+            </nav>
+          </div>
         </header>
         <main className="contingut">{children}</main>
       </body>
