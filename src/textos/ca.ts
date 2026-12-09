@@ -39,7 +39,7 @@ export const t = {
   sessio: {
     tornar: "← Els meus entrenaments",
     noTrobada: "Aquest entrenament no existeix o s'ha esborrat.",
-    desat: "Desat automàticament",
+    desat: "Guardat automàticament",
     titol: "Títol de l'entrenament",
     data: "Data",
     equip: "Equip o categoria",
@@ -58,7 +58,7 @@ export const t = {
 
   plantilles: {
     titol: "Plantilles en blanc",
-    descripcio: "Fulls per imprimir i omplir a mà, com el de la llibreta.",
+    descripcio: "Fulls per imprimir i omplir a mà.",
     nova: "Nova plantilla",
     buida: "Encara no tens cap plantilla. Crea'n una: començarà com el full de la llibreta i la podràs canviar.",
     nomPerDefecte: "Full de llibreta",
@@ -89,7 +89,7 @@ export const t = {
     esborrar: "Esborrar peça",
     buidar: "Buidar el full",
     buidarTitol: "Buidar el full?",
-    buidarText: "Es trauran totes les peces. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
+    buidarText: "Es llevaran totes les peces. Ho podràs desfer amb Ctrl+Z mentre no surtis d'aquesta pàgina.",
     buidarConfirmar: "Sí, buidar",
     llibreta: "Tornar al full de llibreta",
     llibretaTitol: "Tornar al full de llibreta?",
@@ -110,9 +110,9 @@ export const t = {
 
   impressio: {
     imprimir: "Imprimir entrenament",
-    imprimirAra: "Imprimir o desar PDF",
+    imprimirAra: "Imprimir o guardar en PDF",
     tornar: "← Tornar a l'entrenament",
-    consell: "Al diàleg d'impressió, tria «Desar com a PDF» si el vols guardar. Paper A4 vertical.",
+    consell: "Per guardar-lo en PDF, tria l'opció de PDF com a destinació al diàleg d'impressió. Paper A4 vertical.",
     data: "Data",
     equip: "Equip",
     durada: "Durada",
@@ -132,7 +132,7 @@ export const t = {
     pistes: { cap: "Sense pista", mitja: "Mitja pista", sencera: "Pista sencera" },
     mida: "Mida del dibuix",
     mides: { petit: "Petit", mitja: "Mitjà", gran: "Gran" },
-    linies: "Línies per escriure a mà",
+    linies: "Línies per escriure",
     pujar: "Pujar",
     baixar: "Baixar",
     arrossegar: "Arrossega per canviar l'ordre",
@@ -146,7 +146,7 @@ export const t = {
     fet: "Fet",
     desfer: "Desfer",
     esborrar: "Esborrar",
-    netejar: "Netejar",
+    netejar: "Buidar el dibuix",
     jugadors: "Jugadors",
     objectes: "Objectes",
     linies: "Línies",
@@ -174,9 +174,9 @@ export const t = {
       linia: "Arrossega des d'on comença fins on acaba. Després la podràs corbar amb el punt del mig.",
       figura: "Arrossega per dibuixar-la.",
     },
-    netejarTitol: "Netejar el dibuix?",
+    netejarTitol: "Buidar el dibuix?",
     netejarText: "S'esborraran tots els elements d'aquest dibuix. Ho podràs desfer amb Ctrl+Z mentre l'editor estigui obert.",
-    netejarConfirmar: "Sí, netejar",
+    netejarConfirmar: "Sí, buidar",
   },
 
   esborrarBloc: {
@@ -194,11 +194,11 @@ export const t = {
 
   avisos: {
     "sense-emmagatzematge":
-      "Aquest navegador no deixa desar dades: el que facis no es guardarà. Prova d'obrir la pàgina en una finestra normal (no privada).",
+      "Aquest navegador no deixa guardar dades: el que facis no es guardarà. Prova d'obrir la pàgina en una finestra normal (no privada).",
     illegible:
-      "No s'han pogut llegir els entrenaments desats. S'ha guardat una còpia a part i s'ha començat de nou.",
+      "No s'han pogut llegir els entrenaments guardats. S'ha guardat una còpia a part i s'ha començat de nou.",
     "versio-futura":
-      "Aquestes dades són d'una versió més nova de l'app. Recarrega la pàgina per actualitzar-la.",
-    "error-desant": "No s'ha pogut desar l'últim canvi. Pot ser que el navegador no tengui espai.",
+      "Aquestes dades són d'una versió més nova d'Entrenos. Recarrega la pàgina per actualitzar-la.",
+    "error-desant": "No s'ha pogut guardar l'últim canvi. Pot ser que el navegador no tengui espai.",
   },
 } as const;
