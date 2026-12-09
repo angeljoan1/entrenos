@@ -12,5 +12,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  "kv_namespaces": [{ "binding": "SYNC" }]
+  // Creat automàticament al primer desplegament; l'id el fixa perquè no se'n creï mai un altre.
+  "kv_namespaces": [{ "binding": "SYNC", "id": "cf8ab048bd734e12bbeb1e6c8b9cb3f9" }]
 }
